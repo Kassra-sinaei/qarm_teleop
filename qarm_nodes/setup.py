@@ -1,4 +1,4 @@
-from setuptools import setup
+from setuptools import setup, find_packages
 import os
 from glob import glob
 
@@ -7,11 +7,11 @@ package_name = 'qarm_nodes'
 setup(
     name=package_name,
     version='1.0.0',
-    packages=[package_name],
+    packages=find_packages(),
     install_requires=['setuptools'],
     zip_safe=True,
-    author='Your Name',
-    author_email='you@example.com',
+    author='Kasra Sinaei',
+    author_email='kasra.sinaei@gmail.com',
     description='QArm nodes package',
     license='Apache-2.0',
     data_files=[
@@ -31,6 +31,7 @@ setup(
             'move_qarm_client=qarm_nodes.move_qarm_client:main',
             'rgbd=qarm_nodes.rgbd:main',
             'moveit_qarm_bridge=qarm_nodes.moveit_qarm_bridge:main',
+            'teleop_node=so101_nodes.teleop_node:main',
         ],
     },
 )
