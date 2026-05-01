@@ -1,0 +1,7 @@
+# Default initial positions for QARM's ros2_control fake system
+
+initial_positions:
+  ELBOW: 0
+  SHOULDER: 0
+  WRIST: 0
+  YAW: 0
