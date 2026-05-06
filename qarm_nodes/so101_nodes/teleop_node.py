@@ -106,7 +106,7 @@ class SO101ToQArmTeleop(Node):
         # Map SO-101 joint 5 (gripper) to QArm gripper [0.0 open, 1.0 closed]
         gripper_val = float(np.interp(
             theta[5],
-            [self.leader_config.min_theta[5], self.leader_config.max_theta[5]],
+            [self.leader_config.max_theta[5], self.leader_config.min_theta[5]],
             [0.0, 1.0]
         ))
         gripper_msg = Float64()

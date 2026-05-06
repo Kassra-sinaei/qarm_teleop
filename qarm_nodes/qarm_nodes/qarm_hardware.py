@@ -83,10 +83,23 @@ class QarmHardware(Node):
         if not self.myArm.status:
             self.get_logger().error('QArm not initialized properly.')
             return
+        # ---- SOFT GRASP IMPLEMENTATION ----
+        CURRENT_LIMIT = 0.3
+        
+        commanded_grip = self.gripper_command[0]
+        
+        actual_grip_pos = self.myArm.measJointPosition[4]
+        grip_current = abs(self.myArm.measJointCurrent[4]) 
+        
+        if commanded_grip > actual_grip_pos and grip_current > CURRENT_LIMIT:
+            safe_gpr_cmd = np.array([actual_grip_pos], dtype=np.float64)
+        else:
+            safe_gpr_cmd = self.gripper_command
+        
         # Write them to the arm
         self.myArm.read_write_std(
             phiCMD=self.joint_command, 
-            gprCMD=self.gripper_command, 
+            gprCMD=safe_gpr_cmd, 
             baseLED=self.LED_command)
         
         # ---- Publish joint state ----
